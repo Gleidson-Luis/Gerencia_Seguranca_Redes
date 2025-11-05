@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação - Avaliação 01</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .author {
+            margin-top: 20px;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 3px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #1e3c72;
+            min-width: 180px;
+        }
+
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .step {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .step h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .step h4 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        .step p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+            font-size: 0.9em;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .screenshot {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px dashed #667eea;
+        }
+
+        .screenshot p {
+            color: #667eea;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 1.5em;
+        }
+
+        .back-to-top:hover {
+            background: #764ba2;
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .info-item {
+                flex-direction: column;
+            }
+
+            .info-label {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Documentação da Avaliação 01</h1>
+            <p class="subtitle">Implantação de Serviços em Linux</p>
+            <div class="author">
+                <strong>Aluno:</strong> GLEIDSON LUIS CHAGAS MEDEIROS
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#ssh">🔐 SSH</a></li>
+                <li><a href="#http">🌐 HTTP/HTTPS</a></li>
+                <li><a href="#proxy">🔄 Proxy</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="intro">
+                <h3>📋 Objetivo da Avaliação</h3>
+                <p>Implementação de serviços essenciais em ambiente Linux, incluindo acesso remoto seguro, servidor web com criptografia e servidor proxy para controle de acesso à internet.</p>
+            </div>
+
+            <div class="info-box">
+                <h4>🖥️ Ambiente de Trabalho</h4>
+                <div class="info-item">
+                    <span class="info-label">Virtualização:</span>
+                    <span>LXD Container</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Sistema Operacional:</span>
+                    <span>Debian 13</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">IP Máquina Cliente:</span>
+                    <span><code>192.168.20.200</code></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">IP Container (VM Parelhas):</span>
+                    <span><code>10.142.56.204</code></span>
+                </div>
+            </div>
+
+            <!-- SSH Section -->
+            <section id="ssh">
+                <h2>🔐 SSH - Secure Shell</h2>
+
+                <div class="step">
+                    <h3>1. Instalação do Servidor SSH</h3>
+                    <p>O OpenSSH é o servidor SSH mais utilizado em sistemas Linux. Ele permite acesso remoto seguro e transferência de arquivos criptografados.</p>
+                    
+                    <h4>Instalação no Ubuntu/Debian:</h4>
+                    <pre><code>sudo apt update
+sudo apt install openssh-server</code></pre>
+
+                    <h4>Iniciar e habilitar o serviço:</h4>
+                    <pre><code>sudo systemctl start ssh     <span class="comment"># Inicia o serviço SSH</span>
+sudo systemctl enable ssh    <span class="comment"># Habilita inicialização automática</span>
+sudo systemctl status ssh    <span class="comment"># Verifica o status do serviço</span></code></pre>
+
+                    <h4>Verificar se o SSH está rodando:</h4>
+                    <pre><code>sudo ss -tulpn | grep :22</code></pre>
+                    
+                    <div class="success">
+                        ✅ Se o comando retornar uma linha mostrando a porta 22, o SSH está funcionando corretamente.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>2. Acesso Remoto para Execução de Comandos</h3>
+                    
+                    <h4>Acesso básico ao servidor:</h4>
+                    <pre><code>ssh gleidson@10.142.56.204</code></pre>
+                    <p>Este comando conecta da máquina real ao container.</p>
+
+                    <h4>Executar um comando único remotamente:</h4>
+                    <pre><code>ssh usuario@servidor "comando"
+
+<span class="comment"># Exemplo prático:</span>
+ssh gleidson@10.142.56.204 "ls -la"</code></pre>
+                    
+                    <div class="info">
+                        💡 <strong>Dica:</strong> Use comandos remotos para automatizar tarefas sem precisar fazer login interativo.
+                    </div>
+                </div>
+
+                <div class="step">
+                    <h3>3. Transferência de Arquivos com SCP</h3>
+                    <p>O SCP (Secure Copy Protocol) permite copiar arquivos de forma segura entre máquinas usando SSH.</p>
+
+                    <h4>Preparação:</h4>
+                    <div class="screenshot">
+                        <p>📁 Criando diretório no servidor</p>
+                    </div>
+                    <div class="screenshot">
+                        <p>📄 Criando arquivos de teste para transferência</p>
+                    </div>
+
+                    <h4>Copiar arquivo local para servidor remoto:</h4>
+                    <pre><code>scp arquivo.txt usuario@servidor:/caminho/destino/
+
+<span class="comment"># Exemplo prático:</span>
+scp arquivo.txt gleidson@10.142.56.204:/home/gleidson/transferencias/</code></pre>
+
+                    <h4>Copiar arquivo do servidor para máquina local:</h4>
+                    <pre><code>scp usuario@servidor:/caminho/arquivo.txt /destino/local/</code></pre>
+
+                    <h4>Copiar diretório inteiro recursivamente:</h4>
+                    <pre><code>scp -r diretorio/ usuario@servidor:/caminho/destino/</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>4. Autenticação por Chave SSH (Sem Senha)</h3>
+                    <p>A autenticação por chave pública é mais segura que senhas e permite automação de tarefas.</p>
+
+                    <h4>Passo 1: Configurar o SSH no container</h4>
+                    <pre><code>nano /etc/ssh/sshd_config</code></pre>
+
+                    <h4>Verificar/adicionar as seguintes configurações:</h4>
+                    <pre><code>PasswordAuthentication yes
+PermitRootLogin yes</code></pre>
+
+                    <h4>Reiniciar o serviço SSH:</h4>
+                    <pre><code>systemctl restart ssh</code></pre>
+
+                    <h4>Passo 2: Gerar par de chaves no cliente</h4>
+                    <div class="screenshot">
+                        <p>🔑 Gerando par de chaves SSH (pública e privada)</p>
+                    </div>
+                    <pre><code>ssh-keygen -t rsa -b 4096</code></pre>
+
+                    <h4>Passo 3: Copiar chave pública para o servidor</h4>
+                    <div class="screenshot">
+                        <p>📤 Copiando chave pública para o servidor</p>
+                    </div>
+                    <pre><code>ssh-copy-id gleidson@10.142.56.204</code></pre>
+
+                    <h4>Passo 4: Testar a conexão</h4>
+                    <pre><code>ssh gleidson@10.142.56.204</code></pre>
+
+                    <div class="success">
+                        ✅ Agora você pode conectar sem digitar senha! A autenticação é feita automaticamente usando a chave privada.
+                    </div>
+
+                    <div class="warning">
+                        ⚠️ <strong>Importante:</strong> Guarde sua chave privada em segurança. Qualquer pessoa com acesso a ela poderá se conectar ao servidor.
+                    </div>
+                </div>
+            </section>
+
+            <!-- HTTP Section -->
+            <section id="http">
+                <h2>🌐 HTTP/HTTPS - Servidor Web Apache</h2>
+
+                <div class="step">
+                    <h3>Objetivo</h3>
+                    <p>Hospedar dois sites com conexão HTTPS obrigatória:</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li><strong>www.gleidson.lab</strong> - Site principal</li>
+                        <li><strong>docs.gleidson.lab</strong> - Site de documentação</li>
+                    </ul>
+                    <p style="margin-top: 15px;">Ambos configurados com redirecionamento automático de HTTP para HTTPS.</p>
+                </div>
+
+                <div class="step">
+                    <h3>1. Instalação do Apache2</h3>
+                    <pre><code>sudo apt update
+sudo apt install apache2</code></pre>
+
+                    <h4>Habilitar módulos necessários para HTTPS:</h4>
+                    <pre><code>sudo a2enmod ssl
+sudo a2enmod rewrite
+sudo systemctl restart apache2</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>2. Criando Estrutura dos Sites</h3>
+                    <div class="screenshot">
+                        <p>📁 Criando diretórios dos sites</p>
+                    </div>
+                    <pre><code>sudo mkdir -p /var/www/www.gleidson.lab
+sudo mkdir -p /var/www/docs.gleidson.lab</code></pre>
+
+                    <h4>Criar páginas de teste:</h4>
+                    <pre><code>sudo nano /var/www/www.gleidson.lab/index.html</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>3. Configuração do Site: docs.gleidson.lab</h3>
+                    <div class="screenshot">
+                        <p>⚙️ Configurando o site docs.gleidson.lab</p>
+                    </div>
+                    <pre><code>sudo nano /etc/apache2/sites-available/docs.gleidson.lab.conf</code></pre>
+
+                    <h4>Exemplo de configuração com HTTPS:</h4>
+                    <pre><code>&lt;VirtualHost *:80&gt;
+    ServerName docs.gleidson.lab
+    Redirect permanent / https://docs.gleidson.lab/
+&lt;/VirtualHost&gt;
+
+&lt;VirtualHost *:443&gt;
+    ServerName docs.gleidson.lab
+    DocumentRoot /var/www/docs.gleidson.lab
+    
+    SSLEngine on
+    SSLCertificateFile /etc/ssl/certs/ssl-cert-snakeoil.pem
+    SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
+    
+    &lt;Directory /var/www/docs.gleidson.lab&gt;
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>4. Configuração do Site: www.gleidson.lab</h3>
+                    <div class="screenshot">
+                        <p>⚙️ Configurando o site www.gleidson.lab</p>
+                    </div>
+                    <pre><code>sudo nano /etc/apache2/sites-available/www.gleidson.lab.conf</code></pre>
+
+                    <p style="margin-top: 15px;">Use a mesma estrutura do exemplo anterior, alterando apenas o ServerName e DocumentRoot.</p>
+                </div>
+
+                <div class="step">
+                    <h3>5. Ativando os Sites</h3>
+                    <div class="screenshot">
+                        <p>✅ Ativando sites nas configurações do Apache</p>
+                    </div>
+                    <pre><code>sudo a2ensite docs.gleidson.lab.conf
+sudo a2ensite www.gleidson.lab.conf
+sudo systemctl reload apache2</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>6. Configuração de Hosts (Cliente)</h3>
+                    <div class="screenshot">
+                        <p>🔧 Configurando arquivo hosts na máquina cliente</p>
+                    </div>
+                    <p>Editar o arquivo hosts para resolver os domínios localmente:</p>
+                    <pre><code><span class="comment"># No Linux/Mac:</span>
+sudo nano /etc/hosts
+
+<span class="comment"># No Windows:</span>
+notepad C:\Windows\System32\drivers\etc\hosts
+
+<span class="comment"># Adicionar:</span>
+10.142.56.204  www.gleidson.lab
+10.142.56.204  docs.gleidson.lab</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>7. Testando os Sites</h3>
+                    <div class="screenshot">
+                        <p>🌐 Acessando www.gleidson.lab</p>
+                    </div>
+                    <div class="screenshot">
+                        <p>📚 Acessando docs.gleidson.lab</p>
+                    </div>
+
+                    <div class="success">
+                        ✅ Acesse <code>http://www.gleidson.lab</code> - Será redirecionado automaticamente para HTTPS
+                    </div>
+                    <div class="success">
+                        ✅ Acesse <code>http://docs.gleidson.lab</code> - Será redirecionado automaticamente para HTTPS
+                    </div>
+
+                    <div class="warning">
+                        ⚠️ O navegador pode exibir aviso de segurança pois estamos usando certificado autoassinado. Em produção, use certificados válidos (Let's Encrypt).
+                    </div>
+                </div>
+            </section>
+
+            <!-- Proxy Section -->
+            <section id="proxy">
+                <h2>🔄 Proxy - Servidor Squid</h2>
+
+                <div class="step">
+                    <h3>1. Instalação do Squid</h3>
+                    <div class="screenshot">
+                        <p>📦 Instalando o Squid Proxy</p>
+                    </div>
+                    <pre><code>sudo apt update
+sudo apt install squid</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>2. Inicialização do Serviço</h3>
+                    <div class="screenshot">
+                        <p>🚀 Iniciando o serviço Squid</p>
+                    </div>
+                    <pre><code>sudo systemctl start squid
+sudo systemctl enable squid
+sudo systemctl status squid</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>3. Configuração Básica</h3>
+                    <p>O arquivo de configuração principal está localizado em:</p>
+                    <pre><code>/etc/squid/squid.conf</code></pre>
+
+                    <h4>Configuração mínima recomendada:</h4>
+                    <pre><code><span class="comment"># Definir porta do proxy</span>
+http_port 3128
+
+<span class="comment"># ACL para rede local</span>
+acl localnet src 192.168.20.0/24
+
+<span class="comment"># Permitir acesso da rede local</span>
+http_access allow localnet
+http_access allow localhost
+
+<span class="comment"># Negar todo o resto</span>
+http_access deny all</code></pre>
+
+                    <h4>Aplicar configurações:</h4>
+                    <pre><code>sudo systemctl restart squid</code></pre>
+                </div>
+
+                <div class="step">
+                    <h3>4. Configuração do Cliente</h3>
+                    <p>Configure o navegador para usar o proxy:</p>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li><strong>Servidor Proxy:</strong> <code>10.142.56.204</code></li>
+                        <li><strong>Porta:</strong> <code>3128</code></li>
+                    </ul>
+                </div>
+
+                <div class="step">
+                    <h3>5. Verificação de Logs</h3>
+                    <p>Monitore as requisições passando pelo proxy:</p>
+                    <pre><code>sudo tail -f /var/log/squid/access.log</code></pre>
+                </div>
+
+                <div class="info">
+                    💡 <strong>Funcionalidades do Proxy:</strong>
+                    <ul style="margin-left: 30px; margin-top: 10px;">
+                        <li>Controle de acesso à internet</li>
+                        <li>Cache de conteúdo para economizar banda</li>
+                        <li>Filtragem de sites</li>
+                        <li>Logs de acesso detalhados</li>
+                        <li>Autenticação de usuários</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <footer>
+            <p><strong>Documentação da Avaliação 01</strong></p>
+            <p>Implantação de Serviços em Linux</p>
+            <p style="margin-top: 15px; opacity: 0.8;">Aluno: Gleidson Luis Chagas Medeiros</p>
+        </footer>
+
+        <a href="#" class="back-to-top" title="Voltar ao topo">↑</a>
+    </div>
+
+    <script>
+        // Scroll suave para links âncora
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mostrar/ocultar botão voltar ao topo
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.style.opacity = '1';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
